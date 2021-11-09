@@ -2,7 +2,7 @@
 
 Name:		liblognorm
 Version:	2.0.5
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Fast samples-based log normalization library
 License:	LGPLv2+
 URL:		http://www.liblognorm.com
@@ -12,6 +12,8 @@ BuildRequires:	chrpath
 BuildRequires:	libfastjson-devel
 BuildRequires:	libestr-devel
 BuildRequires:	pcre-devel
+
+Patch0: liblognorm-2.0.0-rhbz1565219-add-skipempty.patch
 
 %description
 Briefly described, liblognorm is a tool to normalize log data.
@@ -51,6 +53,8 @@ log files.
 %prep
 %setup -q
 
+%patch0 -p1 -b .support-skipempty
+
 %build
 %configure --enable-regexp --enable-docs --docdir=%{htmldir} --includedir=%{_includedir}/%{name}/
 
@@ -87,6 +91,10 @@ rm %{buildroot}%{htmldir}/{objects.inv,.buildinfo}
 
 
 %changelog
+* Thu Apr 22 2021 Attila Lakatos <alakatos@redhat.com> - 2.0.5-2
+- Add support for skipempty
+  resolves: rhbz#1855422
+
 * Fri Aug 03 2018 Jiri Vymazal <jvymazal@redhat.com> - 2.0.5-1
 rebase to upstream release 2.0.5
   resolves: rhbz#1612036
